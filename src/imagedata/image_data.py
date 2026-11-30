@@ -303,11 +303,16 @@ def calculator():
 
     # Calculate
     if args.indirs:
-        out = si['a'].copy()
-        for tag in range(si['a'].shape[0]):
+        if si['a'].ndim > 3:
+            out = si['a'].copy()
+            for tag in range(si['a'].shape[0]):
+                for key in si.keys():
+                    globals()[key] = si[key][tag]
+                out[tag] = eval(args.expression)
+        else:
             for key in si.keys():
-                exec("""{}=si['{}'][tag]""".format(key, key))
-            out[tag] = eval(args.expression)
+                globals()[key] = si[key]
+            out = eval(args.expression)
     else:
         out = Series(eval(args.expression), template=template, geometry=geometry)
 
