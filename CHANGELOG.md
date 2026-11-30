@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!--next-version-placeholder-->
+## [v3.10.1dev5] - 2026-11-30
+### Fixed
+* image_data.calculator: Correctly set variables using globals() in modern python versions.
+
 ## [v3.10.1dev4] - 2026-10-21
 ### Fixed
 * Viewer.build_info: Improve detection of color images, including header.color attribute.
