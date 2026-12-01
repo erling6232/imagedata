@@ -238,7 +238,7 @@ def dump(args=sys.argv[1:]):
     return 0
 
 
-def calculator():
+def calculator(args=sys.argv[1:]):
 
     parser = argparse.ArgumentParser(description='Image calculator.',
                                      formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -247,18 +247,14 @@ def calculator():
         a*2: Multiply first input by 2
         a+b: Add first and second image""")
     add_argparse_options(parser)
-    # parser.add_argument('--mask',
-    #                    help='Mask value', default=1)
     parser.add_argument("outdir", help="Output directory")
     parser.add_argument("expression", help="Expression")
     parser.add_argument("indirs", help="Input arguments", nargs="*")
-    args = parser.parse_args()
+    args = parser.parse_args(args)
     logging.basicConfig(level=args.loglevel)
 
     if len(args.output_format) == 0:
         args.output_format.append('dicom')
-    # if args.version:
-    #    print('This is {} version {}'.format(sys.argv[0], __version__))
 
     # Verify non-existing output directory, create
     if os.path.isdir(args.outdir):
@@ -286,12 +282,6 @@ def calculator():
     if args.geometry is not None:
         geometry = Series(args.geometry, opts=args)
 
-    # si[key][tag,slice,rows,columns]
-    """
-    mask=mask.round()
-    mask=mask.astype(int)
-    """
-
     # Convert input if requested
     if args.dtype:
         for key in si.keys():
@@ -299,25 +289,19 @@ def calculator():
 
     # Print input data
     for key in si.keys():
-        print("{} = {} {} {}".format(key, names[key], si[key].shape, si[key].dtype))
+        logging.info("{} = {} {} {}".format(key, names[key], si[key].shape, si[key].dtype))
 
     # Calculate
     if args.indirs:
-        if si['a'].ndim > 3:
-            out = si['a'].copy()
-            for tag in range(si['a'].shape[0]):
-                for key in si.keys():
-                    globals()[key] = si[key][tag]
-                out[tag] = eval(args.expression)
-        else:
-            for key in si.keys():
-                globals()[key] = si[key]
-            out = eval(args.expression)
+        out = si['a'].copy()
+        for tag in range(si['a'].shape[0]):
+            namespace = {key: si[key][tag] for key in si.keys()}
+            out[tag] = eval(args.expression, globals(), namespace)
     else:
         out = Series(eval(args.expression), template=template, geometry=geometry)
 
     # Save output series
-    print("{} = {} {} {}".format(args.outdir, args.expression, out.shape, out.dtype))
+    logging.info("{} = {} {} {}".format(args.outdir, args.expression, out.shape, out.dtype))
     out.write(args.outdir, opts=args)
     return 0
 
