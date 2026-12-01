@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!--next-version-placeholder-->
+## [v3.10.1rc2] - 2026-12-01
+### Main changes
+* Corrected issues with the image calculator.
+* Improved color detection in viewer.
+* Series.slices: Return single slice when no slice axis is defined.
+
 ## [v3.10.1dev6] - 2026-12-01
 ### Fixed
 * image_data.calculator: Set variables in local namespace.
