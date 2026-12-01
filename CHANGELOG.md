@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!--next-version-placeholder-->
 ## [v3.10.1dev6] - 2026-12-01
 ### Fixed
-* image_data.calculator: 
+* image_data.calculator: Set variables in local namespace.
+### Added
+* Added tests for image_data.calculator.
 
 ## [v3.10.1dev5] - 2026-11-30
 ### Fixed
